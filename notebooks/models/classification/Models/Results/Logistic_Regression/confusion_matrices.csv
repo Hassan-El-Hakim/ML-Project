@@ -1,0 +1,9 @@
+Dataset,Representation,TN,FP,FN,TP
+Original,Preprocessed,8173,1094,1826,4905
+Original,PCA,8168,1099,1937,4794
+Original,LDA,8066,1201,1784,4947
+Original,PCA + LDA,8071,1196,1846,4885
+Non-Duplicated,Preprocessed,6664,829,1540,1627
+Non-Duplicated,PCA,6638,855,1600,1567
+Non-Duplicated,LDA,6654,839,1549,1618
+Non-Duplicated,PCA + LDA,6643,850,1633,1534
