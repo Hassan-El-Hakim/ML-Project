@@ -1,0 +1,2 @@
+Model,Preprocessing,Scaling,Reduction,Test_Accuracy,Test_Precision,Test_Recall,Test_F1,Test_ROC_AUC,Training_Time
+Logistic Regression,P20,True,None,0.8369469305433002,0.8377156255233629,0.7555891238670694,0.7945357795250576,0.9202201915681019,6.2837982177734375

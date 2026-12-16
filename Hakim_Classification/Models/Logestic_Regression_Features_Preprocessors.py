@@ -29,7 +29,18 @@ from Features_Preprocessors import (
     build_CX3,
     build_CX4,
     build_CX5,
-    build_CX6
+    build_CX6,
+    build_CX7,
+    build_CX8,
+    build_CX9,
+    build_CX10,
+    build_CX11,
+    build_CX12,
+    build_CX13,
+    build_P17,
+    build_P18,
+    build_P19,
+    build_P20
 )
 
 
@@ -86,7 +97,18 @@ PREPROCESSING_EXPERIMENTS = {
     "CX3": build_CX3,
     "CX4": build_CX4,
     "CX5": build_CX5,
-    "CX6": build_CX6
+    "CX6": build_CX6,
+    "CX7": build_CX7,
+    "CX8": build_CX8,
+    "CX9": build_CX9,
+    "CX10": build_CX10,
+    "CX11": build_CX11,
+    "CX12": build_CX12,
+    "CX13": build_CX13,
+    "p17": build_P17,
+    "p18": build_P18,
+    "p19": build_P19,
+    "p20": build_P20,
 }
 
 

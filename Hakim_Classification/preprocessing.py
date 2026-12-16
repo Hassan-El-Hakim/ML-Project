@@ -156,6 +156,8 @@ class SelectedLogTransformer(BaseEstimator, TransformerMixin):
         self.columns = columns
 
     def fit(self, X, y=None):
+        X = np.asarray(X, dtype=float) ########### el satryn dol lw et4alo el p5 bydrb 
+        self.n_features_in_ = X.shape[1]######### (walahi ma fahm leh l7d dlwaty 7ta el Ai me4 fahm ta2ryban)
         return self
 
     def transform(self, X):

@@ -116,7 +116,7 @@ for experiment_name, build_function in COMBINED_EXPERIMENTS.items():
             reduction,
             reduction_params=reduction_params
         )
-
+        
         # --------------------------------------------------
         # 1. CROSS-VALIDATION: TRAINING + VALIDATION SCORES
         # --------------------------------------------------
@@ -227,7 +227,7 @@ print("\n========== MIXED PREPROCESSING P11-P15 RESULTS ==========")
 print(results_df.to_string(index=False))
 
 results_df.to_csv(
-    "Mixed_Preprocessing_Results(p11 - p15).csv",
+    "Mixed_Preprocessing_Results(p11 - p16).csv",
     index=False
 )
 
