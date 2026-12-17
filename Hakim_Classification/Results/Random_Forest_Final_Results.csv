@@ -1,0 +1,2 @@
+Model,Preprocessing,Scaling,Reduction,PCA_N_Components,N_Estimators,Max_Depth,Min_Samples_Split,Min_Samples_Leaf,Train_Accuracy,Train_Precision,Train_Recall,Train_F1,Train_ROC_AUC,Test_Accuracy,Test_Precision,Test_Recall,Test_F1,Test_ROC_AUC,Confusion_Matrix,Training_Time
+Random Forest,P17,True,PCA,0.95,100,20,10,5,0.9444068010274027,0.9670369918202906,0.8973603715871757,0.9308966976142907,0.9924447090231884,0.8728097819236103,0.8910605030591434,0.7919939577039274,0.8386116442738324,0.9505659097785734,"[[8605, 641], [1377, 5243]]",31.163151264190674
