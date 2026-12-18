@@ -536,7 +536,7 @@ def split_data(
     train_size=0.70,           # Fraction allocated to training (approximate for grouped splits).
     validation_size=0.15,      # Fraction allocated to validation; used to select configurations.
     test_size=0.15,            # Fraction reserved for final testing; the three fractions must sum to 1.
-    random_state=233,           # Seed for reproducible random splits and target encoding folds.
+    random_state=42,           # Seed for reproducible random splits and target encoding folds.
     stratify_bins=10,          # Number of ADR quantile bins, used only for stratified splitting.
 ):
 
