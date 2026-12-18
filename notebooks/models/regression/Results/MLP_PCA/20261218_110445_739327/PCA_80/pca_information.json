@@ -1,0 +1,7 @@
+{
+    "variance_threshold": 0.8,
+    "original_features": 21,
+    "components": 10,
+    "retained_variance": 0.8410071805225228,
+    "reduction_percentage": 52.38095238095239
+}

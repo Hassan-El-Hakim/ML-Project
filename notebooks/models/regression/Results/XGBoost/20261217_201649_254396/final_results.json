@@ -1,0 +1,88 @@
+{
+    "preprocessing_config": {
+        "duplicate_strategy": "weighted",
+        "remove_zero_nights": false,
+        "outlier_strategy": "manual",
+        "date_strategy": "cyclical",
+        "guest_strategy": "separate",
+        "stay_strategy": "combined",
+        "history_strategy": "repeated_only",
+        "keep_company": true,
+        "keep_distribution_channel": true,
+        "deposit_strategy": "binary",
+        "waiting_list_strategy": "drop",
+        "parking_strategy": "binary",
+        "special_requests_strategy": "drop",
+        "country_grouping": "top_n",
+        "country_threshold": 4,
+        "agent_grouping": "top_n",
+        "agent_threshold": 9,
+        "company_grouping": "top_n",
+        "company_threshold": 4,
+        "max_categories": 10,
+        "default_encoding": "target",
+        "lead_time_strategy": "original",
+        "lead_time_bins": 5,
+        "previous_bookings_strategy": "original",
+        "target_transform": "none",
+        "split_strategy": "grouped",
+        "train_size": 0.7,
+        "validation_size": 0.15,
+        "test_size": 0.15,
+        "random_state": 42,
+        "scaling_strategy": "none",
+        "remove_zero_guests": true,
+        "manual_limits": {
+            "ADR": [
+                0,
+                400
+            ]
+        }
+    },
+    "hyperparameters": {
+        "objective": "reg:squarederror",
+        "n_estimators": 1550,
+        "learning_rate": 0.03315577960006557,
+        "max_depth": 10,
+        "min_child_weight": 10.774761404166853,
+        "subsample": 0.9925830458619547,
+        "colsample_bytree": 0.8481414277678091,
+        "gamma": 0.2367495922128015,
+        "reg_alpha": 18.08106541702829,
+        "reg_lambda": 0.0111654949266481,
+        "max_bin": 512,
+        "tree_method": "hist",
+        "random_state": 42,
+        "n_jobs": 4
+    },
+    "before_optuna": {
+        "validation": {
+            "MAE": 11.074093497028446,
+            "MSE": 283.61714117270503,
+            "RMSE": 16.840936469588176,
+            "R2": 0.8164029665725432
+        },
+        "test": {
+            "MAE": 10.57590846719616,
+            "MSE": 266.96583327991095,
+            "RMSE": 16.339089120263434,
+            "R2": 0.8270977383718229
+        }
+    },
+    "after_optuna": {
+        "validation": {
+            "MAE": 8.235512769432551,
+            "MSE": 201.40975967975993,
+            "RMSE": 14.191890630911722,
+            "R2": 0.8696191837078582
+        },
+        "test": {
+            "MAE": 8.263428976694055,
+            "MSE": 198.08188419479663,
+            "RMSE": 14.074156606873345,
+            "R2": 0.8717109026871559
+        }
+    },
+    "validation_improvement_percent": 15.729801270019475,
+    "total_seconds": 8199.003249099944
+}

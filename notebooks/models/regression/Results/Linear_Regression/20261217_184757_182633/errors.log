@@ -1,0 +1,8 @@
+
+baseline
+Traceback (most recent call last):
+  File "C:\Users\Ahmed Hesham\PycharmProjects\ML-Project\notebooks\regression_training.py", line 195, in execute
+    "validation_metrics": {k: info[k] for k in ("MAE", "MSE", "RMSE", "R2")},
+                              ~~~~^^^
+KeyError: 'MSE'
+

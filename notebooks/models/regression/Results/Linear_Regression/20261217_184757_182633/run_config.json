@@ -1,0 +1,63 @@
+{
+  "model": "LinearRegression",
+  "model_params": {
+    "copy_X": true,
+    "fit_intercept": true,
+    "n_jobs": null,
+    "positive": false,
+    "tol": 1e-06
+  },
+  "baseline_config": {
+    "data_path": "C:\\Users\\Ahmed Hesham\\PycharmProjects\\ML-Project\\data\\H2.csv",
+    "split_strategy": "grouped",
+    "train_size": 0.7,
+    "validation_size": 0.15,
+    "test_size": 0.15,
+    "random_state": 42,
+    "stratify_bins": 10,
+    "duplicate_strategy": "keep",
+    "remove_zero_guests": true,
+    "remove_zero_nights": false,
+    "outlier_strategy": "keep",
+    "outlier_columns": [
+      "ADR"
+    ],
+    "iqr_multiplier": 1.5,
+    "percentile_limits": [
+      0.01,
+      0.99
+    ],
+    "zscore_threshold": 3,
+    "manual_limits": null,
+    "date_strategy": "cyclical",
+    "guest_strategy": "separate",
+    "history_strategy": "repeated_only",
+    "stay_strategy": "separate",
+    "keep_company": false,
+    "keep_distribution_channel": true,
+    "deposit_strategy": "categorical",
+    "waiting_list_strategy": "drop",
+    "parking_strategy": "binary",
+    "special_requests_strategy": "numerical",
+    "country_grouping": "top_n",
+    "country_threshold": 9,
+    "agent_grouping": "top_n",
+    "agent_threshold": 9,
+    "company_grouping": "top_n",
+    "company_threshold": 9,
+    "max_categories": 10,
+    "default_encoding": "onehot",
+    "encoding_options": null,
+    "lead_time_strategy": "original",
+    "lead_time_bins": 5,
+    "previous_bookings_strategy": "original",
+    "scaling_strategy": "standard",
+    "target_transform": "none",
+    "target_cv": 5,
+    "target_smoothing": 10.0,
+    "use_cache": true
+  },
+  "selection_metric": "RMSE (MAE tie-break)",
+  "dataset_sha256": "6796f5b9b2b9e7281662b29730fc2880f8e614107d0d14d09be2ede1a6e605a4",
+  "preprocessing_sha256": "e46dd77bde773e3536cb1e3227c2e6f15ec53df187bd860ff7ccd57b8723aa3c"
+}

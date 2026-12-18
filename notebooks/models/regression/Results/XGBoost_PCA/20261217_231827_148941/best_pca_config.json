@@ -1,0 +1,12 @@
+{
+    "trial": 4,
+    "variance_threshold": 0.99,
+    "explained_variance": 0.9987892994883575,
+    "original_features": 21,
+    "number_of_components": "19",
+    "MAE": 12.603589776713106,
+    "MSE": 367.847001310608,
+    "RMSE": 19.179337874666267,
+    "R2": 0.7618775158773339,
+    "total_seconds": 0.25746500003151596
+}

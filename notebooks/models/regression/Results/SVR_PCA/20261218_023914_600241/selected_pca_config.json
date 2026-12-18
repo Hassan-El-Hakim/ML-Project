@@ -1,0 +1,15 @@
+{
+    "option": 1,
+    "model": "PCA 80%",
+    "variance_threshold": 0.8,
+    "explained_variance": 0.8010800782561517,
+    "original_features": 21,
+    "components": 11,
+    "reduction_percent": 47.61904761904761,
+    "converged": true,
+    "MAE": 13.420396760260566,
+    "MSE": 416.04915023304466,
+    "RMSE": 20.397282913002034,
+    "R2": 0.7306742835536609,
+    "total_seconds": 26.645754499999384
+}

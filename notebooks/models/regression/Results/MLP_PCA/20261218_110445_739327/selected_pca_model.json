@@ -1,0 +1,15 @@
+{
+    "name": "PCA_99",
+    "variance_threshold": 0.99,
+    "original_features": 21,
+    "components": 16,
+    "retained_variance": 0.9932710309065492,
+    "reduction_percentage": 23.809523809523814,
+    "MAE": 11.148833816363036,
+    "MSE": 302.5940786609122,
+    "RMSE": 17.3952314920185,
+    "R2": 0.8041184148985261,
+    "epochs": 298,
+    "training_seconds": 21.59987179999996,
+    "total_seconds": 21.64291320000001
+}

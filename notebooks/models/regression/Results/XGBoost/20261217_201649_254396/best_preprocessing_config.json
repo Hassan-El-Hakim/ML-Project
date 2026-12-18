@@ -1,0 +1,40 @@
+{
+    "duplicate_strategy": "weighted",
+    "remove_zero_nights": false,
+    "outlier_strategy": "manual",
+    "date_strategy": "cyclical",
+    "guest_strategy": "separate",
+    "stay_strategy": "combined",
+    "history_strategy": "repeated_only",
+    "keep_company": true,
+    "keep_distribution_channel": true,
+    "deposit_strategy": "binary",
+    "waiting_list_strategy": "drop",
+    "parking_strategy": "binary",
+    "special_requests_strategy": "drop",
+    "country_grouping": "top_n",
+    "country_threshold": 4,
+    "agent_grouping": "top_n",
+    "agent_threshold": 9,
+    "company_grouping": "top_n",
+    "company_threshold": 4,
+    "max_categories": 10,
+    "default_encoding": "target",
+    "lead_time_strategy": "original",
+    "lead_time_bins": 5,
+    "previous_bookings_strategy": "original",
+    "target_transform": "none",
+    "split_strategy": "grouped",
+    "train_size": 0.7,
+    "validation_size": 0.15,
+    "test_size": 0.15,
+    "random_state": 42,
+    "scaling_strategy": "none",
+    "remove_zero_guests": true,
+    "manual_limits": {
+        "ADR": [
+            0,
+            400
+        ]
+    }
+}

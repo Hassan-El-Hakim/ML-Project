@@ -1,0 +1,114 @@
+{
+    "preprocessing_config": {
+        "duplicate_strategy": "weighted",
+        "remove_zero_nights": false,
+        "outlier_strategy": "keep",
+        "date_strategy": "cyclical",
+        "guest_strategy": "combined",
+        "stay_strategy": "separate",
+        "history_strategy": "with_history",
+        "keep_company": true,
+        "keep_distribution_channel": false,
+        "deposit_strategy": "binary",
+        "waiting_list_strategy": "numerical",
+        "parking_strategy": "drop",
+        "special_requests_strategy": "drop",
+        "country_grouping": "top_n",
+        "country_threshold": 6,
+        "agent_grouping": "top_n",
+        "agent_threshold": 9,
+        "company_grouping": "top_n",
+        "company_threshold": 4,
+        "max_categories": 10,
+        "default_encoding": "target",
+        "lead_time_strategy": "original",
+        "lead_time_bins": 5,
+        "previous_bookings_strategy": "original",
+        "target_transform": "log",
+        "split_strategy": "grouped",
+        "train_size": 0.7,
+        "validation_size": 0.15,
+        "test_size": 0.15,
+        "random_state": 42,
+        "scaling_strategy": "none",
+        "remove_zero_guests": true,
+        "svr_scaling_strategy": "standard"
+    },
+    "selected_configuration": {
+        "option": 1,
+        "model": "PCA 80%",
+        "variance_threshold": 0.8,
+        "explained_variance": 0.8010800782561517,
+        "original_features": 21,
+        "components": 11,
+        "reduction_percent": 47.61904761904761,
+        "converged": true,
+        "MAE": 13.420396760260566,
+        "MSE": 416.04915023304466,
+        "RMSE": 20.397282913002034,
+        "R2": 0.7306742835536609,
+        "total_seconds": 23.815538200000447
+    },
+    "hyperparameters": {
+        "kernel": "rbf",
+        "C": 1.0,
+        "epsilon": 0.1,
+        "gamma": "scale",
+        "degree": 3,
+        "coef0": 0.0,
+        "tol": 0.001,
+        "shrinking": true,
+        "cache_size": 1024,
+        "max_iter": 100000
+    },
+    "comparison": [
+        {
+            "model": "Without PCA",
+            "dataset": "Validation",
+            "MAE": 12.18525213115158,
+            "MSE": 363.1476263695942,
+            "RMSE": 19.056432676909765,
+            "R2": 0.7649196144422019
+        },
+        {
+            "model": "Without PCA",
+            "dataset": "Test",
+            "MAE": 11.552618553921514,
+            "MSE": 345.8821502444801,
+            "RMSE": 18.59790714689371,
+            "R2": 0.7759870418647022
+        },
+        {
+            "model": "Selected configuration",
+            "dataset": "Validation",
+            "MAE": 13.420396760260566,
+            "MSE": 416.04915023304466,
+            "RMSE": 20.397282913002034,
+            "R2": 0.7306742835536609
+        },
+        {
+            "model": "Selected configuration",
+            "dataset": "Test",
+            "MAE": 12.630680505850815,
+            "MSE": 381.6962612683839,
+            "RMSE": 19.537048427753458,
+            "R2": 0.7527917860592787
+        },
+        {
+            "model": "After Optuna",
+            "dataset": "Validation",
+            "MAE": 13.420396760260566,
+            "MSE": 416.04915023304466,
+            "RMSE": 20.397282913002034,
+            "R2": 0.7306742835536609
+        },
+        {
+            "model": "After Optuna",
+            "dataset": "Test",
+            "MAE": 12.630680505850815,
+            "MSE": 381.6962612683839,
+            "RMSE": 19.537048427753458,
+            "R2": 0.7527917860592787
+        }
+    ]
+}

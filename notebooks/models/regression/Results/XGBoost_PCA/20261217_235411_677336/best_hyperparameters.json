@@ -1,0 +1,16 @@
+{
+    "objective": "reg:squarederror",
+    "n_estimators": 1850,
+    "learning_rate": 0.020084853104815104,
+    "max_depth": 10,
+    "min_child_weight": 2.4403848345904913,
+    "subsample": 0.6924342915902134,
+    "colsample_bytree": 0.7706864220302213,
+    "gamma": 1.556073196313361,
+    "reg_alpha": 8.031927559668604,
+    "reg_lambda": 0.04783602336725494,
+    "max_bin": 128,
+    "tree_method": "hist",
+    "random_state": 42,
+    "n_jobs": 4
+}

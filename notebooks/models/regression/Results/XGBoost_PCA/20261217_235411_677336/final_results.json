@@ -1,0 +1,112 @@
+{
+    "preprocessing_config": {
+        "duplicate_strategy": "weighted",
+        "remove_zero_nights": false,
+        "outlier_strategy": "manual",
+        "date_strategy": "cyclical",
+        "guest_strategy": "separate",
+        "stay_strategy": "combined",
+        "history_strategy": "repeated_only",
+        "keep_company": true,
+        "keep_distribution_channel": true,
+        "deposit_strategy": "binary",
+        "waiting_list_strategy": "drop",
+        "parking_strategy": "binary",
+        "special_requests_strategy": "drop",
+        "country_grouping": "top_n",
+        "country_threshold": 4,
+        "agent_grouping": "top_n",
+        "agent_threshold": 9,
+        "company_grouping": "top_n",
+        "company_threshold": 4,
+        "max_categories": 10,
+        "default_encoding": "target",
+        "lead_time_strategy": "original",
+        "lead_time_bins": 5,
+        "previous_bookings_strategy": "original",
+        "target_transform": "none",
+        "split_strategy": "grouped",
+        "train_size": 0.7,
+        "validation_size": 0.15,
+        "test_size": 0.15,
+        "random_state": 42,
+        "scaling_strategy": "none",
+        "remove_zero_guests": true,
+        "manual_limits": {
+            "ADR": [
+                0,
+                400
+            ]
+        }
+    },
+    "pca_config": {
+        "variance_threshold": 0.8,
+        "explained_variance": 0.8330837524745176,
+        "original_features": 21,
+        "number_of_components": "12"
+    },
+    "hyperparameters": {
+        "objective": "reg:squarederror",
+        "n_estimators": 1850,
+        "learning_rate": 0.020084853104815104,
+        "max_depth": 10,
+        "min_child_weight": 2.4403848345904913,
+        "subsample": 0.6924342915902134,
+        "colsample_bytree": 0.7706864220302213,
+        "gamma": 1.556073196313361,
+        "reg_alpha": 8.031927559668604,
+        "reg_lambda": 0.04783602336725494,
+        "max_bin": 128,
+        "tree_method": "hist",
+        "random_state": 42,
+        "n_jobs": 4
+    },
+    "without_pca": {
+        "validation": {
+            "MAE": 11.074093497028446,
+            "MSE": 283.61714117270503,
+            "RMSE": 16.840936469588176,
+            "R2": 0.8164029665725432
+        },
+        "test": {
+            "MAE": 10.57590846719616,
+            "MSE": 266.96583327991095,
+            "RMSE": 16.339089120263434,
+            "R2": 0.8270977383718229
+        }
+    },
+    "with_pca": {
+        "validation": {
+            "MAE": 14.097425954123896,
+            "MSE": 428.13279534931416,
+            "RMSE": 20.691370069410922,
+            "R2": 0.722852043377471
+        },
+        "test": {
+            "MAE": 13.312571002940654,
+            "MSE": 396.2291108742625,
+            "RMSE": 19.90550453704358,
+            "R2": 0.7433794858638302
+        }
+    },
+    "with_pca_and_optuna": {
+        "validation": {
+            "MAE": 11.035682331336986,
+            "MSE": 323.88476124031706,
+            "RMSE": 17.996798638655626,
+            "R2": 0.7903360809215959
+        },
+        "test": {
+            "MAE": 10.346009106250023,
+            "MSE": 300.9563118476818,
+            "RMSE": 17.348092455589512,
+            "R2": 0.805083570693558
+        }
+    },
+    "validation_improvements": {
+        "pca_percent": -22.863536162469146,
+        "optuna_percent": 13.022682508292743,
+        "overall_percent": -6.8634079295693455
+    },
+    "total_seconds": 2713.65793700004
+}

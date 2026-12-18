@@ -1,0 +1,51 @@
+{
+    "preprocessing_minutes": 30,
+    "optuna_hours": 1,
+    "random_state": 42,
+    "previous_configurations": 10,
+    "individual_trials": 19,
+    "scaling_strategies": [
+        "standard",
+        "minmax",
+        "robust"
+    ],
+    "default_preprocessing_config": {
+        "duplicate_strategy": "keep",
+        "remove_zero_nights": false,
+        "outlier_strategy": "keep",
+        "date_strategy": "cyclical",
+        "guest_strategy": "separate",
+        "stay_strategy": "separate",
+        "history_strategy": "repeated_only",
+        "keep_company": false,
+        "keep_distribution_channel": true,
+        "deposit_strategy": "categorical",
+        "waiting_list_strategy": "drop",
+        "parking_strategy": "binary",
+        "special_requests_strategy": "numerical",
+        "country_grouping": "top_n",
+        "country_threshold": 9,
+        "agent_grouping": "top_n",
+        "agent_threshold": 9,
+        "company_grouping": "top_n",
+        "company_threshold": 9,
+        "max_categories": 10,
+        "default_encoding": "onehot",
+        "lead_time_strategy": "original",
+        "lead_time_bins": 5,
+        "previous_bookings_strategy": "original",
+        "target_transform": "none"
+    },
+    "default_model_params": {
+        "kernel": "rbf",
+        "C": 1.0,
+        "epsilon": 0.1,
+        "gamma": "scale",
+        "degree": 3,
+        "coef0": 0.0,
+        "tol": 0.001,
+        "shrinking": true,
+        "cache_size": 1024,
+        "max_iter": 100000
+    }
+}

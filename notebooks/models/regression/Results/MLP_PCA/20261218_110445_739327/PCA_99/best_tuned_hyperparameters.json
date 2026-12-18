@@ -1,0 +1,17 @@
+{
+    "hidden_layer_sizes": [
+        128,
+        64,
+        32
+    ],
+    "activation": "relu",
+    "solver": "adam",
+    "alpha": 0.010254948573114918,
+    "batch_size": 128,
+    "learning_rate_init": 0.0019677875670491523,
+    "max_iter": 300,
+    "early_stopping": false,
+    "n_iter_no_change": 15,
+    "tol": 0.0001,
+    "random_state": 42
+}

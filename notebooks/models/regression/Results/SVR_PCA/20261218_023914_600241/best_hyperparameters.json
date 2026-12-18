@@ -1,0 +1,12 @@
+{
+    "kernel": "rbf",
+    "C": 1.5288958610836405,
+    "epsilon": 0.012904769466894624,
+    "gamma": "auto",
+    "degree": 3,
+    "coef0": 0.0,
+    "tol": 0.003723104111126378,
+    "shrinking": false,
+    "cache_size": 1024,
+    "max_iter": 200000
+}
