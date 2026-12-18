@@ -55,7 +55,18 @@ from Features_Preprocessors import (
     build_CX3,
     build_CX4,
     build_CX5,
-    build_CX6
+    build_CX6,
+    build_CX7,
+    build_CX8,
+    build_CX9,
+    build_CX10,
+    build_CX11,
+    build_CX12,
+    build_CX13,
+    build_P17,
+    build_P18,
+    build_P19,
+    build_P20
 )
 
 # Enable Ampere TF32 Tensor Cores on RTX 30-series GPUs
@@ -72,7 +83,7 @@ class TorchMLPClassifier(ClassifierMixin, BaseEstimator):
 
     def __init__(
         self,
-        hidden_layer_sizes=(64, 32),
+        hidden_layer_sizes=(128, 64),
         lr=2.5e-3,
         weight_decay=1e-4,
         batch_size=2048,
@@ -91,6 +102,12 @@ class TorchMLPClassifier(ClassifierMixin, BaseEstimator):
         self.validation_fraction = validation_fraction
         self.n_iter_no_change = n_iter_no_change
         self.random_state = random_state
+
+    @staticmethod
+    def _to_dense_array(X, dtype=np.float32):
+        if hasattr(X, "toarray"):
+            X = X.toarray()
+        return np.asarray(X, dtype=dtype)
 
     def _build_network(self, input_dim):
         layers = []
@@ -111,7 +128,7 @@ class TorchMLPClassifier(ClassifierMixin, BaseEstimator):
         self.device_ = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
         # Cast to float32 when moving to GPU VRAM
-        X_arr = np.asarray(X, dtype=np.float32)
+        X_arr = self._to_dense_array(X, dtype=np.float32)
         y_arr = np.asarray(y, dtype=np.float32)
 
         if self.early_stopping:
@@ -180,7 +197,7 @@ class TorchMLPClassifier(ClassifierMixin, BaseEstimator):
 
     def predict_proba(self, X):
         self.model_.eval()
-        X_t = torch.from_numpy(np.asarray(X, dtype=np.float32)).to(self.device_)
+        X_t = torch.from_numpy(self._to_dense_array(X, dtype=np.float32)).to(self.device_)
         with torch.no_grad():
             probs_pos = torch.sigmoid(self.model_(X_t)).squeeze(1).cpu().numpy()
         del X_t
@@ -255,10 +272,10 @@ y_test_np = y_test.to_numpy()
 # --------------------------------------------------
 
 NN = TorchMLPClassifier(
-    hidden_layer_sizes=(128, 64),  # input -> 64 -> 32 -> 1 binary logit
-    lr=2.5e-3,                    # scaled for batch_size=2048
+    hidden_layer_sizes=(128, 64),  # input -> 128 -> 64 -> 1 binary logit
+    lr=2.5e-3,                     # scaled for batch_size=2048
     weight_decay=1e-4,
-    batch_size=2048,              # 8x fewer CUDA kernel launches per epoch
+    batch_size=2048,               # 8x fewer CUDA kernel launches per epoch
     max_iter=100,
     early_stopping=True,
     validation_fraction=0.1,
@@ -269,13 +286,13 @@ NN = TorchMLPClassifier(
 cv = StratifiedKFold(
     n_splits=5,
     shuffle=True,
-    random_state=42
+    random_state=42                # matches LR/RF scripts and existing 63-row CSV
 )
 cv_splits = list(cv.split(X_train, y_train_np))
 
 
 # --------------------------------------------------
-# 3. UNIFIED PREPROCESSING REGISTRY
+# 3. UNIFIED PREPROCESSING REGISTRY (32 ACTIVE PIPELINES)
 # --------------------------------------------------
 
 ALL_PREPROCESSORS = [
@@ -283,7 +300,7 @@ ALL_PREPROCESSORS = [
     ("Single", "P1", build_P1),
     ("Single", "P2", build_P2),
     ("Single", "P3", build_P3),
-    # ("Single", "P4", build_P4),  # Disabled: KNNImputer allocates ~19.2 GB RAM per fold (OOM)
+    ("Single", "P4", build_P4),  # Disabled: KNNImputer allocates ~19.2 GB RAM per fold (OOM)
     ("Single", "P5", build_P5),
     ("Single", "P6", build_P6),
     ("Single", "P7", build_P7),
@@ -299,13 +316,26 @@ ALL_PREPROCESSORS = [
     ("Mixed", "P15", build_P15),
     ("Mixed", "P16", build_P16),
 
-    # Feature Engineering Ablations (CX1 - CX6)
+    # Extended Pipelines from Features_Preprocessors (P17 - P20)
+    ("Mixed", "P17", build_P17),
+    ("Mixed", "P18", build_P18),
+    ("Mixed", "P19", build_P19),
+    ("Mixed", "P20", build_P20),
+
+    # Feature Engineering Ablations (CX1 - CX13)
     ("Features", "CX1", build_CX1),
     ("Features", "CX2", build_CX2),
     ("Features", "CX3", build_CX3),
     ("Features", "CX4", build_CX4),
     ("Features", "CX5", build_CX5),
     ("Features", "CX6", build_CX6),
+    ("Features", "CX7", build_CX7),
+    ("Features", "CX8", build_CX8),
+    ("Features", "CX9", build_CX9),
+    ("Features", "CX10", build_CX10),
+    ("Features", "CX11", build_CX11),
+    ("Features", "CX12", build_CX12),
+    ("Features", "CX13", build_CX13),
 ]
 
 GROUPS_TO_RUN = ["Single", "Mixed", "Features"]
@@ -360,19 +390,25 @@ for group_name, exp_name, build_function in active_experiments:
     cached_folds = []
     for train_idx, val_idx in cv_splits:
         fold_prep = clone(base_preprocessor)
-        X_tr_f = np.asarray(
+        X_tr_f = TorchMLPClassifier._to_dense_array(
             fold_prep.fit_transform(X_train.iloc[train_idx], y_train_np[train_idx]),
             dtype=np.float64
         )
-        X_va_f = np.asarray(
+        X_va_f = TorchMLPClassifier._to_dense_array(
             fold_prep.transform(X_train.iloc[val_idx]),
             dtype=np.float64
         )
         cached_folds.append((X_tr_f, y_train_np[train_idx], X_va_f, y_train_np[val_idx]))
 
     full_prep = clone(base_preprocessor)
-    X_train_full_f = np.asarray(full_prep.fit_transform(X_train, y_train_np), dtype=np.float64)
-    X_test_full_f = np.asarray(full_prep.transform(X_test), dtype=np.float64)
+    X_train_full_f = TorchMLPClassifier._to_dense_array(
+        full_prep.fit_transform(X_train, y_train_np),
+        dtype=np.float64
+    )
+    X_test_full_f = TorchMLPClassifier._to_dense_array(
+        full_prep.transform(X_test),
+        dtype=np.float64
+    )
     print(f"Cached {exp_name} ({X_train_full_f.shape[1]} cols) in {time.time() - t_prep:.2f}s")
 
     for idx, reduction in enumerate(REDUCTIONS, start=1):
