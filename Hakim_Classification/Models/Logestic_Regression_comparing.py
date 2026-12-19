@@ -1,10 +1,9 @@
-
 import time
 import joblib
 import pandas as pd
 
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import StratifiedKFold, cross_validate
+from sklearn.model_selection import StratifiedGroupKFold, cross_validate
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
@@ -46,7 +45,14 @@ LR = LogisticRegression(
 )
 
 
-cv = StratifiedKFold(
+# Group identical feature rows together during cross-validation.
+groups = pd.util.hash_pandas_object(
+    X_train,
+    index=False
+)
+
+
+cv = StratifiedGroupKFold(
     n_splits=5,
     shuffle=True,
     random_state=42
@@ -153,6 +159,7 @@ for scale_numeric in SCALING_OPTIONS:
             X_train,
             y_train,
             cv=cv,
+            groups=groups,
             scoring=scoring,
             return_train_score=True,
             n_jobs=-1

@@ -7,7 +7,7 @@ import optuna
 import pandas as pd
 
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.model_selection import StratifiedKFold, cross_validate
+from sklearn.model_selection import StratifiedGroupKFold, cross_validate
 
 from sklearn.metrics import (
     accuracy_score,
@@ -47,6 +47,13 @@ print("Training samples:", X_train.shape[0])
 print("Testing samples:", X_test.shape[0])
 
 
+# Group identical feature rows together during cross-validation.
+groups = pd.util.hash_pandas_object(
+    X_train,
+    index=False
+)
+
+
 # --------------------------------------------------
 # 2. BUILD PREPROCESSING PIPELINE
 # --------------------------------------------------
@@ -64,7 +71,7 @@ preprocessor = build_P17(
 # 3. CROSS-VALIDATION CONFIGURATION
 # --------------------------------------------------
 
-cv = StratifiedKFold(
+cv = StratifiedGroupKFold(
     n_splits=5,
     shuffle=True,
     random_state=42
@@ -185,6 +192,7 @@ def objective(trial):
         X_train,
         y_train,
         cv=cv,
+        groups=groups,
         scoring=scoring,
         return_train_score=True,
         n_jobs=-1
@@ -480,6 +488,7 @@ validation_results = cross_validate(
     X_train,
     y_train,
     cv=cv,
+    groups=groups,
     scoring=scoring,
     n_jobs=-1
 )

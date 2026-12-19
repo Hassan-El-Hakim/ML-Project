@@ -5,7 +5,7 @@ import optuna
 import pandas as pd
 
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import StratifiedKFold, cross_val_score, cross_validate
+from sklearn.model_selection import StratifiedGroupKFold, cross_val_score, cross_validate
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
@@ -60,7 +60,14 @@ preprocessor = build_P20(
 # 3. CROSS-VALIDATION CONFIGURATION
 # --------------------------------------------------
 
-cv = StratifiedKFold(
+# Group identical feature rows together during cross-validation.
+groups = pd.util.hash_pandas_object(
+    X_train,
+    index=False
+)
+
+
+cv = StratifiedGroupKFold(
     n_splits=5,
     shuffle=True,
     random_state=42
@@ -126,6 +133,7 @@ def objective(trial):
         X_train,
         y_train,
         cv=cv,
+        groups=groups,
         scoring="roc_auc",
         n_jobs=-1
     )
@@ -215,6 +223,7 @@ validation_results = cross_validate(
     X_train,
     y_train,
     cv=cv,
+    groups=groups,
     scoring=scoring,
     n_jobs=-1
 )

@@ -56,14 +56,38 @@ def load_and_prepare_data(path="./H2.csv"):
     print("\nCategorical columns:", categorical_columns)
     print("Categorical columns count:", len(categorical_columns))
 
-    from sklearn.model_selection import train_test_split
+    from sklearn.model_selection import StratifiedGroupKFold
 
-    X_train, X_test, y_train, y_test = train_test_split(
+    # Group identical feature rows together.
+    groups = pd.util.hash_pandas_object(
         X,
-        y,
-        test_size=0.20,
-        random_state=233,
-        stratify=y
+        index=False
+    )
+
+    # Split the dataset while keeping identical rows together.
+    splitter = StratifiedGroupKFold(
+        n_splits=5,
+        shuffle=True,
+        random_state=233
+    )
+
+    train_idx, test_idx = next(
+        splitter.split(X, y, groups)
+    )
+
+    X_train = X.iloc[train_idx].copy()
+    X_test = X.iloc[test_idx].copy()
+
+    y_train = y.iloc[train_idx].copy()
+    y_test = y.iloc[test_idx].copy()
+
+    # Check that no duplicate feature rows exist in both training and testing sets.
+    train_groups = set(groups.iloc[train_idx])
+    test_groups = set(groups.iloc[test_idx])
+
+    print(
+        "\nDuplicate groups appearing in both sets:",
+        len(train_groups.intersection(test_groups))
     )
 
     print("\nTraining set shape:", X_train.shape)
@@ -362,8 +386,6 @@ def build_P5(numerical_columns, categorical_columns, scale_numeric=False):
     ], sparse_threshold=0)
 
     return preprocessor
-
-
 
 
 # P6 preprocessing building (Outlier Treatment)
@@ -670,8 +692,7 @@ def build_classification_pipeline(preprocessor, classifier, reduction="none",red
         ("classifier", clone(classifier))
     ])
 
-    return model_pipeline    
+    return model_pipeline
 
 
-
-
+load_and_prepare_data()

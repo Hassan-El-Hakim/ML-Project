@@ -1,0 +1,182 @@
+{
+  "dataset_label": "WITH DUPLICATES",
+  "deduplicated": false,
+  "algorithm": "DBSCAN",
+  "preprocessing_config": {
+    "preprocessor_file": "saved_pipelines\\preprocessor_with_duplicates.joblib",
+    "deduplicated": false,
+    "scaler": "StandardScaler",
+    "encoder": "OneHotEncoder",
+    "zero_guests_removed": true,
+    "iqr_outlier_removal": false
+  },
+  "feature_representation": {
+    "numeric_features": [
+      "LeadTime",
+      "StaysInWeekendNights",
+      "StaysInWeekNights",
+      "TotalGuests",
+      "TotalOfSpecialRequests",
+      "ADR"
+    ],
+    "categorical_features": [
+      "MarketSegment",
+      "CustomerType"
+    ],
+    "selected_features": [
+      "LeadTime",
+      "StaysInWeekendNights",
+      "StaysInWeekNights",
+      "TotalGuests",
+      "TotalOfSpecialRequests",
+      "ADR",
+      "MarketSegment",
+      "CustomerType"
+    ],
+    "transformed_shape": [
+      20000,
+      18
+    ],
+    "train_shape": [
+      63330,
+      18
+    ],
+    "validation_shape": [
+      15833,
+      18
+    ],
+    "feature_names": [
+      "num__LeadTime",
+      "num__StaysInWeekendNights",
+      "num__StaysInWeekNights",
+      "num__TotalGuests",
+      "num__TotalOfSpecialRequests",
+      "num__ADR",
+      "cat__MarketSegment_Aviation",
+      "cat__MarketSegment_Complementary",
+      "cat__MarketSegment_Corporate",
+      "cat__MarketSegment_Direct",
+      "cat__MarketSegment_Groups",
+      "cat__MarketSegment_Offline TA/TO",
+      "cat__MarketSegment_Online TA",
+      "cat__MarketSegment_Undefined",
+      "cat__CustomerType_Contract",
+      "cat__CustomerType_Group",
+      "cat__CustomerType_Transient",
+      "cat__CustomerType_Transient-Party"
+    ]
+  },
+  "baseline_results": {
+    "parameters": {
+      "eps": 1.7,
+      "min_samples": 5,
+      "metric": "euclidean"
+    },
+    "training": {
+      "n_clusters": 5,
+      "noise_ratio": 0.00555,
+      "coverage": 0.99445,
+      "silhouette": 0.19106716803527415,
+      "davies_bouldin": 1.600469391867619,
+      "calinski_harabasz": 1400.0605653778127,
+      "balance_ratio": 0.00037766727513060996,
+      "min_cluster_share": 0.0003
+    },
+    "validation": {
+      "n_clusters": 5,
+      "noise_ratio": 0.005494852523211015,
+      "coverage": 0.994505147476789,
+      "silhouette": 0.18040697722084548,
+      "davies_bouldin": 1.6540678658603423,
+      "calinski_harabasz": 1093.1466374177205,
+      "balance_ratio": 0.0002395400830405621,
+      "min_cluster_share": 0.00018947767321417293
+    },
+    "combined_assigned": {
+      "n_clusters": 5,
+      "noise_ratio": 0.005444462690903579,
+      "coverage": 0.9945555373090964,
+      "silhouette": 0.18675221515692164,
+      "davies_bouldin": 1.63599776427534,
+      "calinski_harabasz": 5557.189716648789,
+      "balance_ratio": 0.00031808639226413895,
+      "min_cluster_share": 0.00025264328032035166
+    },
+    "fit_time_sec": 0.3125497000000905
+  },
+  "search_space": {
+    "eps": [
+      0.242,
+      0.25,
+      0.49,
+      0.5,
+      0.75,
+      0.916,
+      1.0,
+      1.415,
+      1.5,
+      2.0
+    ],
+    "min_samples": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+    ],
+    "metric": [
+      "euclidean"
+    ]
+  },
+  "optimization_metric": "silhouette - 0.15 * DBI - noise_ratio",
+  "best_hyperparameters": {
+    "eps": 2.0,
+    "min_samples": 20,
+    "metric": "euclidean"
+  },
+  "tuned_results": {
+    "best_parameters": {
+      "eps": 2.0,
+      "min_samples": 20,
+      "metric": "euclidean"
+    },
+    "best_objective_value": 0.4946404127732946,
+    "training": {
+      "n_clusters": 2,
+      "noise_ratio": 0.00535,
+      "coverage": 0.99465,
+      "silhouette": 0.5945977044447867,
+      "davies_bouldin": 0.6307152778099467,
+      "calinski_harabasz": 2013.7922861819588,
+      "balance_ratio": 0.01118283942459208,
+      "min_cluster_share": 0.011
+    },
+    "validation": {
+      "n_clusters": 2,
+      "noise_ratio": 0.005368534074401566,
+      "coverage": 0.9946314659255985,
+      "silhouette": 0.5911329644261001,
+      "davies_bouldin": 0.6503929802665304,
+      "calinski_harabasz": 1515.7131925337776,
+      "balance_ratio": 0.010847936324539445,
+      "min_cluster_share": 0.010673908924398408
+    },
+    "combined_assigned": {
+      "n_clusters": 2,
+      "noise_ratio": 0.005343405378775438,
+      "coverage": 0.9946565946212246,
+      "silhouette": 0.5915386502832297,
+      "davies_bouldin": 0.6395806524944391,
+      "calinski_harabasz": 8059.754717843102,
+      "balance_ratio": 0.011419249592169658,
+      "min_cluster_share": 0.011229993810239633
+    },
+    "tuning_time_sec": 23.806838899996364,
+    "final_fit_time_sec": 0.8649566000094637,
+    "n_trials": 25,
+    "successful_trials": 25
+  }
+}
